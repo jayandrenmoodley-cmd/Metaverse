@@ -6,7 +6,7 @@ Status: mock screen built (`/group`), tested for layout, leave-in-one-input and 
 - Anonymous labels only by default (Member A, Member B). No names, photos or locations.
 - A member may opt in to show their profile name. It is off by default and can be turned off at any time.
 - Nobody sees another member's check-in answers, scores, mood or notes. Check-ins stay private to the person who gave them.
-- Group size is capped (proposed: 6). Larger groups need a separate design.
+- Group size is capped at 6 members. A full group refuses new joins with a plain message. Larger groups need a separate design.
 
 ## Voice (decided)
 - Group sessions use voice. Text chat is not part of the first version.
@@ -54,7 +54,7 @@ Status: mock screen built (`/group`), tested for layout, leave-in-one-input and 
 | Stale membership after a crash | Membership expires after a timeout with no heartbeat. |
 | Duplicate joins from one account | One active group session per account, enforced on the server. |
 | Clock drift between devices | Breathing phases are timed on each device from the server's start time, not each device's clock. |
-| Large or abusive groups | Size cap and rate limits on joins. |
+| Large or abusive groups | Size cap of 6 and rate limits on joins. |
 | Offline during a session | Local breathing continues. Group state is re-read on reconnect. |
 | Real-time test coverage | Playwright tests use mocked state until sync exists; real multi-device tests are added with sync. |
 

@@ -225,11 +225,15 @@ function Group() {
 }
 
 // Join a group by invite code (mock). Codes are shared by a member and expire. "DEMO01" is valid here.
+const GROUP_LIMIT = 6;
 function JoinGroup() {
   const nav = useNavigate();
   const [code, setCode] = useState('');
   const [error, setError] = useState('');
+  // Mock size: from ?members=N. Live size comes from sync.
+  const members = Number(new URLSearchParams(window.location.search).get('members') || 2);
   const submit = () => {
+    if (members >= GROUP_LIMIT) { setError(`This group is full. The limit is ${GROUP_LIMIT} members.`); return; }
     if (code.trim().toUpperCase() === 'DEMO01') { nav('/group'); return; }
     setError('That code is not valid or has expired. Ask the member who invited you for a new code.');
   };

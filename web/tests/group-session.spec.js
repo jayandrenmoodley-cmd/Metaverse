@@ -101,3 +101,19 @@ test('T1 join: an invalid or expired code is refused', async ({ page }) => {
   await page.getByRole('button', { name: 'Join group' }).click();
   await expect(page.getByRole('status')).toContainText('That code is not valid or has expired');
 });
+
+// Group size cap (decided in the design note: 6 members). A full group refuses a new join with a plain message.
+// Mock: the current size comes from ?members=N on the join screen.
+test('T1 cap: a full group (6 members) refuses a new join', async ({ page }) => {
+  await page.goto('/group/join?members=6');
+  await page.getByLabel('Invite code').fill('DEMO01');
+  await page.getByRole('button', { name: 'Join group' }).click();
+  await expect(page.getByRole('status')).toContainText('This group is full. The limit is 6 members');
+});
+
+test('T1 cap: a group with room (5 members) still accepts a valid code', async ({ page }) => {
+  await page.goto('/group/join?members=5');
+  await page.getByLabel('Invite code').fill('DEMO01');
+  await page.getByRole('button', { name: 'Join group' }).click();
+  await expect(page.getByRole('heading', { name: 'Group session' })).toBeVisible();
+});
