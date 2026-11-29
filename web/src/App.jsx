@@ -67,6 +67,7 @@ function Session() {
   return <Screen title="Set up your session"
     footer={<>
       <button className="btn" onClick={() => nav('/breathing')}>Begin with breathing</button>
+      <Link className="btn-quiet" to="/checkin/phq9">Optional check-in (PHQ-9 and GAD-7)</Link>
       <Link className="btn-quiet" to="/">Pause or exit</Link>
     </>}>
     <p>Defaults are set. Change what you like.</p>
@@ -79,6 +80,28 @@ function Breathing() {
   </Screen>;
 }
 
+
+// Optional check-in. Not a diagnosis. Item wording is a placeholder until verified from the licensed source.
+function CheckIn({ name, next }) {
+  return (
+    <div className="screen">
+      <div className="crisis">If you are thinking about harming yourself, call the crisis line now.</div>
+      <div className="header"><h1>Optional check-in: {name}</h1></div>
+      <div className="body">
+        <p>[Item wording: insert verified {name} text from the licensed source]</p>
+        {['Not at all', 'Several days', 'More than half the days', 'Nearly every day'].map((o) => (
+          <Link key={o} className="btn-quiet" to={next} style={{ border: '1px solid #6E8296', borderRadius: 12, background: '#FFFFFF', minHeight: 52, display: 'flex', alignItems: 'center', padding: '0 14px', textDecoration: 'none' }}>{o}</Link>
+        ))}
+      </div>
+      <div className="footer">
+        <Link className="btn" to={next} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none' }}>Next</Link>
+        <Link className="btn-quiet" to="/session">Skip check-in</Link>
+        <Link className="btn-quiet" to="/" style={{ color: '#B42318', fontWeight: 700 }}>Talk to a person now (human support)</Link>
+      </div>
+    </div>
+  );
+}
+
 export default function App() {
   return (
     <Routes>
@@ -89,6 +112,8 @@ export default function App() {
       <Route path="/practitioner" element={<Practitioner />} />
       <Route path="/session" element={<Session />} />
       <Route path="/breathing" element={<Breathing />} />
+      <Route path="/checkin/phq9" element={<CheckIn name="PHQ-9" next="/checkin/gad7" />} />
+      <Route path="/checkin/gad7" element={<CheckIn name="GAD-7" next="/session" />} />
     </Routes>
   );
 }
