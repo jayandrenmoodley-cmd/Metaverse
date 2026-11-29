@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { scriptedReply } from './scripted.js';
+import { scriptedReply, loadScripts } from './scripted.js';
 import { Routes, Route, Link, useNavigate } from 'react-router-dom';
 
 // Screen-by-screen shell from the mockups canvas. Each action is one input (T1).
@@ -126,9 +126,11 @@ function CheckIn({ name, next }) {
 function Chat() {
   const [text, setText] = useState('');
   const [log, setLog] = useState([]);
+  const [scripts, setScripts] = useState([]);
+  useEffect(() => { loadScripts().then(setScripts); }, []);
   const send = () => {
     if (!text.trim()) return;
-    setLog((l) => [...l, { who: 'You', text }, { who: 'Sol (Scripted)', text: scriptedReply(text) }]);
+    setLog((l) => [...l, { who: 'You', text }, { who: 'Sol (Scripted)', text: scriptedReply(text, scripts) }]);
     setText('');
   };
   return (
