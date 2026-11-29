@@ -95,11 +95,36 @@ function Practitioner() {
   </Screen>;
 }
 
+// VR entry. Only shown when the browser supports immersive VR (WebXR).
+// Comfort defaults (seated mode, vignette) are set on the body when VR starts.
+function useVrSupport() {
+  const [supported, setSupported] = useState(false);
+  useEffect(() => {
+    if (!navigator.xr) return;
+    navigator.xr.isSessionSupported('immersive-vr').then(setSupported).catch(() => setSupported(false));
+  }, []);
+  return supported;
+}
+
+function EnterVr() {
+  const supported = useVrSupport();
+  if (!supported) return null;
+  const start = async () => {
+    const session = await navigator.xr.requestSession('immersive-vr');
+    document.body.dataset.vr = 'true';
+    document.body.dataset.seated = 'on';
+    document.body.dataset.vignette = 'on';
+    return session;
+  };
+  return <button className="btn" onClick={start}>Enter VR</button>;
+}
+
 function Session() {
   const nav = useNavigate();
   return <Screen title="Set up your session"
     footer={<>
       <button className="btn" onClick={() => nav('/breathing')}>Begin with breathing</button>
+      <EnterVr />
       <Link className="btn-quiet" to="/checkin/phq9">Optional check-in (PHQ-9 and GAD-7)</Link>
       <Link className="btn-quiet" to="/">Pause or exit</Link>
     </>}>
