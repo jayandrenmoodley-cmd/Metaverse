@@ -28,6 +28,13 @@ Fields: ID, type, description, source, licence, attribution, alt text (2D and UI
 | 2D-002 | CSIR logo (entry and onboarding only) | "CSIR logo" | CSIR | CSIR-issued, use per brand rules | Awaiting upload |
 | 2D-003 | Breathing art (tree rings, per pattern) | Describes the pattern and its growth state | Project-owned | Project-owned | Planned |
 | 2D-004 | Emotion faces, five moods (calm, low, anxious, okay, good) | Mood name, read aloud | Project-owned | Project-owned | Planned |
+| 2D-005 | UI icon set (about 42 icons, outline, one weight in use) | Icon name per icon | Phosphor Icons (github.com/phosphor-icons/core), MIT, checked 2026-11-29 | MIT: keep the copyright notice (MIT © Phosphor Icons) | Source chosen, icons to download |
+
+## Icon source decision
+- Chosen: Phosphor Icons, MIT. Reason: one permissive licence, calm style, notice-only attribution.
+- Backup if an icon is missing: Tabler Icons (MIT).
+- Avoid: Remix Icon (custom restrictions from 4.9.0 on) and Font Awesome Free (attribution required).
+- Material Symbols (Apache 2.0) and Lucide (ISC) are permissive but not chosen; no need to track them.
 
 ## Rules
 - Descriptions are written for a screen reader and for asset search, and stay neutral.
