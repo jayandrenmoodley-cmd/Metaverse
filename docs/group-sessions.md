@@ -58,6 +58,12 @@ Status: mock screen built (`/group`), tested for layout, leave-in-one-input and 
 | Offline during a session | Local breathing continues. Group state is re-read on reconnect. |
 | Real-time test coverage | Playwright tests use mocked state until sync exists; real multi-device tests are added with sync. |
 
+## Host role (decided: a host exists)
+- Each group has one host. The host is the member who starts the group.
+- Host powers still to define: start and end the session, mute or remove a member, and close the group. Each power needs the same audit and report rules as above.
+- A host cannot see check-in answers, scores, mood or notes of any member, and cannot see member names unless the member has opted in.
+- If the host leaves, the host role passes to another member or the group closes. This is still to decide.
+
 ## Not yet decided (needs your call)
 - Whether groups are open (any invite) or only for approved companies.
-- Whether a host role exists, and what a host can do.
+- The host's exact powers, and what happens when the host leaves.
