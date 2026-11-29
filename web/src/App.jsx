@@ -169,6 +169,38 @@ function Discomfort() {
   </Screen>;
 }
 
+// Group session (mock). Members are anonymous by default and check-in scores are never shown to the group.
+// Voice is live and is not recorded. Mute, report and leave are always in reach, one input each.
+// Live sync and presence are not built yet; this screen only checks the layout and safety paths.
+function Group() {
+  const nav = useNavigate();
+  const [muted, setMuted] = useState(false);
+  const [reported, setReported] = useState(false);
+  const [showName, setShowName] = useState(false);
+  return <Screen title="Group session"
+    footer={<>
+      <button className="btn" onClick={() => nav('/session')}>Leave group session</button>
+      <button className="btn-quiet" onClick={() => setMuted((m) => !m)} aria-pressed={muted}>
+        {muted ? 'Unmute microphone' : 'Mute microphone'}
+      </button>
+      <button className="btn-quiet" onClick={() => setReported(true)}>Report a member</button>
+      <Link className="btn-quiet" to="/">Pause or exit</Link>
+    </>}>
+    <p>You are in a small group. Voice is live and is not recorded. Members are shown anonymously, and your check-ins stay private.</p>
+    <label style={{ display: 'flex', alignItems: 'center', gap: 12, minHeight: 44, fontSize: 16 }}>
+      <input type="checkbox" checked={showName} onChange={(e) => setShowName(e.target.checked)} style={{ width: 22, height: 22 }} />
+      Show my profile name to the group
+    </label>
+    <ul style={{ paddingLeft: 20, margin: 0, fontSize: 15, lineHeight: 1.8 }}>
+      <li>Member A</li>
+      <li>Member B</li>
+    </ul>
+    {reported && <p role="status">Report sent. A person will review it. You can leave the group at any time.</p>}
+    <p style={{ fontSize: 13, color: '#4D5E6E' }}>Group sync is not connected in this version.</p>
+    <Link className="btn-quiet" to="/" style={{ color: '#B42318', fontWeight: 700 }}>Talk to a person now (human support)</Link>
+  </Screen>;
+}
+
 function Session() {
   const nav = useNavigate();
   return <Screen title="Set up your session"
@@ -177,6 +209,7 @@ function Session() {
       <EnterVr />
       <Link className="btn-quiet" to="/checkin/phq9">Optional check-in (PHQ-9 and GAD-7)</Link>
       <Link className="btn-quiet" to="/discomfort">Rate discomfort</Link>
+      <Link className="btn-quiet" to="/group">Join a group session</Link>
       <Link className="btn-quiet" to="/">Pause or exit</Link>
     </>}>
     <p>Defaults are set. Change what you like.</p>
@@ -250,6 +283,7 @@ export default function App() {
       <Route path="/checkin/phq9" element={<CheckIn name="PHQ-9" next="/checkin/gad7" />} />
       <Route path="/checkin/gad7" element={<CheckIn name="GAD-7" next="/session" />} />
       <Route path="/discomfort" element={<Discomfort />} />
+      <Route path="/group" element={<Group />} />
     </Routes>
   );
 }
