@@ -64,6 +64,9 @@ Status: mock screen built (`/group`), tested for layout, leave-in-one-input and 
 - A host cannot see check-in answers, scores, mood or notes of any member, and cannot see member names unless the member has opted in.
 - If the host leaves, the host role passes to another member or the group closes. This is still to decide.
 
+## Who may join (decided: approved companies only)
+- Groups are limited to people from approved companies. Open invites to any user are not offered.
+- Approval of a company, and the check that a member belongs to it, are still to design.
+
 ## Not yet decided (needs your call)
-- Whether groups are open (any invite) or only for approved companies.
 - The host's exact powers, and what happens when the host leaves.
