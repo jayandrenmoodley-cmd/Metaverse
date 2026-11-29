@@ -61,7 +61,7 @@ Status: mock screen built (`/group`), tested for layout, leave-in-one-input and 
 ## Host role (decided: a host exists)
 - Each group has one host. The host is the member who starts the group.
 - Host powers (decided): end the session for everyone, mute or remove a member, and close the group. Each use of a power is logged for the safety reviewer.
-- Host controls are shown only to the host. The mock group screen shows them to everyone and must be changed when the host role is built.
+- Host controls are shown only to the host. The mock screen decides the role from `?role=member`; live roles come with sync.
 - A host cannot see check-in answers, scores, mood or notes of any member, and cannot see member names unless the member has opted in.
 - If the host leaves, the host role passes to another member (decided).
 

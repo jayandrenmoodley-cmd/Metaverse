@@ -77,3 +77,11 @@ test('T1 host: the host can close the group', async ({ page }) => {
   await page.getByRole('button', { name: 'Close group' }).click();
   await expect(page.getByRole('heading', { name: 'Set up your session' })).toBeVisible();
 });
+
+// Host controls are shown only to the host. In this mock, /group?role=member is a member's view.
+test('T1 host: a member does not see host controls', async ({ page }) => {
+  await page.goto('/group?role=member');
+  await expect(page.getByRole('button', { name: 'End session for everyone' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Close group' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Mute Member B' })).toHaveCount(0);
+});

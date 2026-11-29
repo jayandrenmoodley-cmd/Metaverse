@@ -175,6 +175,8 @@ function Discomfort() {
 // Live sync and presence are not built yet; this screen only checks the layout and safety paths.
 function Group() {
   const nav = useNavigate();
+  // Mock role: the host unless the screen is opened as a member (?role=member). Live roles come with sync.
+  const isHost = new URLSearchParams(window.location.search).get('role') !== 'member';
   const [muted, setMuted] = useState(false);
   const [reported, setReported] = useState(false);
   const [showName, setShowName] = useState(false);
@@ -199,14 +201,16 @@ function Group() {
       <input type="checkbox" checked={showName} onChange={(e) => setShowName(e.target.checked)} style={{ width: 22, height: 22 }} />
       Show my profile name to the group
     </label>
-    <div style={{ fontSize: 15, fontWeight: 700 }}>Host controls</div>
-    <button className="btn-quiet" onClick={() => setEnded(true)}>End session for everyone</button>
-    <button className="btn-quiet" onClick={() => nav('/session')}>Close group</button>
+    {isHost && <>
+      <div style={{ fontSize: 15, fontWeight: 700 }}>Host controls</div>
+      <button className="btn-quiet" onClick={() => setEnded(true)}>End session for everyone</button>
+      <button className="btn-quiet" onClick={() => nav('/session')}>Close group</button>
+    </>}
     <ul style={{ paddingLeft: 20, margin: 0, fontSize: 15, lineHeight: 1.8 }}>
       {members.map((m) => (
         <li key={m.name} style={{ listStyle: 'none', marginLeft: -20 }}>
           {m.name}{m.muted ? ' (muted by host)' : ''}
-          {m.removable && <>
+          {isHost && m.removable && <>
             {' '}<button className="btn-quiet" onClick={() => toggleMute(m.name)}>{m.muted ? `Unmute ${m.name}` : `Mute ${m.name}`}</button>
             {' '}<button className="btn-quiet" onClick={() => removeMember(m.name)}>Remove {m.name}</button>
           </>}
