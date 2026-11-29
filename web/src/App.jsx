@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Routes, Route, Link, useNavigate } from 'react-router-dom';
 
 // Screen-by-screen shell from the mockups canvas. Each action is one input (T1).
@@ -51,14 +51,28 @@ function Avatar() {
   </Screen>;
 }
 
+function useOnline() {
+  const [online, setOnline] = useState(navigator.onLine);
+  useEffect(() => {
+    const up = () => setOnline(true);
+    const down = () => setOnline(false);
+    window.addEventListener('online', up);
+    window.addEventListener('offline', down);
+    return () => { window.removeEventListener('online', up); window.removeEventListener('offline', down); };
+  }, []);
+  return online;
+}
+
 function Practitioner() {
   const nav = useNavigate();
+  const online = useOnline();
   return <Screen title="Choose a practitioner"
     footer={<>
       <button className="btn" onClick={() => nav('/session')}>Confirm and continue</button>
       <Link className="btn-quiet" to="/">Pause or exit</Link>
     </>}>
     <p>Every practitioner is an AI, not a clinician.</p>
+    {!online && <p><strong>Scripted, not live AI.</strong> You are offline, so replies come from the saved script.</p>}
   </Screen>;
 }
 
