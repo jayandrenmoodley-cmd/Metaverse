@@ -266,12 +266,50 @@ function Session() {
   </Screen>;
 }
 
+// Guided breathing (the Baobab exercise). Breathe in for 4 seconds, out for 6. Each full breath counts,
+// and the baobab grows through stages. Timing is per device; no breath data leaves the device.
+const STAGES = [[0, 'Seed'], [1, 'Sprout'], [3, 'Sapling'], [6, 'Young tree'], [10, 'Baobab']];
+const IN_MS = 4000;
+const OUT_MS = 6000;
+function stageFor(breaths) {
+  let name = STAGES[0][1];
+  for (const [min, label] of STAGES) if (breaths >= min) name = label;
+  return name;
+}
 function Breathing() {
-  return <Screen title="Breathing" footer={<Link className="btn-quiet" to="/">Pause or exit</Link>}>
-    <p>Guided breathing starts here.</p>
+  const [running, setRunning] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [phase, setPhase] = useState('in');
+  const [breaths, setBreaths] = useState(0);
+  useEffect(() => {
+    if (!running || paused) return undefined;
+    const ms = phase === 'in' ? IN_MS : OUT_MS;
+    const t = setTimeout(() => {
+      if (phase === 'in') {
+        setPhase('out');
+      } else {
+        setBreaths((b) => b + 1);
+        setPhase('in');
+      }
+    }, ms);
+    return () => clearTimeout(t);
+  }, [running, paused, phase, breaths]);
+  const start = () => { setRunning(true); setPaused(false); };
+  const pause = () => setPaused(true);
+  return <Screen title="Breathing"
+    footer={<>
+      {!running && <button className="btn" onClick={start}>Start breathing</button>}
+      {running && !paused && <button className="btn" onClick={pause}>Pause</button>}
+      {running && paused && <button className="btn" onClick={start}>Resume</button>}
+      <Link className="btn-quiet" to="/">Pause or exit</Link>
+    </>}>
+    <p data-testid="breath-phase" style={{ fontSize: 24, fontWeight: 700 }}>
+      {!running ? 'Ready when you are' : paused ? 'Paused' : phase === 'in' ? 'Breathe in' : 'Breathe out'}
+    </p>
+    <p>Full breaths: {breaths}</p>
+    <p>Your baobab: <span data-testid="baobab-stage">{stageFor(breaths)}</span></p>
   </Screen>;
 }
-
 
 // Optional check-in. Not a diagnosis. Item wording is a placeholder until verified from the licensed source.
 function CheckIn({ name, next }) {

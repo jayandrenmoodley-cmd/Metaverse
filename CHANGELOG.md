@@ -4,6 +4,8 @@ All notable changes follow Keep a Changelog and Semantic Versioning.
 
 ## [Unreleased]
 ### Added
+- Guided breathing (Baobab): 4 s in, 6 s out, full-breath counter and a tree that grows through stages; pause and resume.
+- Group sessions: host role (end session, mute or remove, close group; passes on when host leaves), invite-code join, size cap of 6, voice safeguards.
 - Web app shell (Vite, React) for flows A, B, D and E; optional PHQ-9 and GAD-7 check-ins with safety paths.
 - Offline app shell (service worker) and offline scripted practitioner chat, labelled Scripted.
 - Comfort options on the consent screen.
