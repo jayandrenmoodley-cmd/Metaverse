@@ -5,11 +5,17 @@ export const SCRIPTS = {
   default: 'Thank you for sharing. I am a scripted practitioner, so my replies are limited. Would you like to try a breathing exercise?',
 };
 
+import { crisisReply, conversationReply } from './scripted-conversations.js';
+
 // Records from the local folder look like { "pattern": "stress|anxious", "reply": "..." }.
 // Falls back to the built-in script when no record matches.
 export function scriptedReply(message, records = []) {
+  const crisis = crisisReply(message);
+  if (crisis) return crisis;
   const hit = records.find((r) => r && r.pattern && new RegExp(r.pattern, 'i').test(message));
   if (hit && hit.reply) return hit.reply;
+  const convo = conversationReply(message);
+  if (convo) return convo;
   return /stress|anxious|overwhelm/i.test(message) ? SCRIPTS.stress : SCRIPTS.default;
 }
 
