@@ -37,6 +37,12 @@ function Consent() {
       <Link className="btn-quiet" to="/">Pause or exit</Link>
     </>}>
     <p>Consent (placeholder). The REC Query 92 text replaces this.</p>
+    <div style={{ fontSize: 15, fontWeight: 700 }}>Comfort</div>
+    {[['Seated mode', true], ['Vignette', true], ['Reduced motion', false], ['Captions', true]].map(([label, on]) => (
+      <label key={label} style={{ display: 'flex', alignItems: 'center', gap: 12, minHeight: 44, fontSize: 16 }}>
+        <input type="checkbox" defaultChecked={on} style={{ width: 22, height: 22 }} /> {label}
+      </label>
+    ))}
   </Screen>;
 }
 
