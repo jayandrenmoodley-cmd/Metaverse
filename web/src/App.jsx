@@ -49,7 +49,15 @@ function Consent() {
       <button className="btn" onClick={() => nav('/avatar')}>I agree and continue</button>
       <Link className="btn-quiet" to="/">Pause or exit</Link>
     </>}>
-    <p>Consent (placeholder). The REC Query 92 text replaces this.</p>
+    <p><strong>Draft consent (generic). To be replaced by the approved REC Query 92 text.</strong></p>
+    <ul style={{ paddingLeft: 20, margin: 0, fontSize: 15, lineHeight: 1.5 }}>
+      <li>This app is a wellness tool. It is not a medical service and not an emergency service.</li>
+      <li>Your practitioner is an AI guide. It is not a clinician, and it is not a real person.</li>
+      <li>You can pause or exit from any screen, and you can stop at any time.</li>
+      <li>Check-ins are optional and are not a diagnosis.</li>
+      <li>Your data is kept to what the app needs. Mood and health data are never used for analytics.</li>
+      <li>Session recording and clinician access are not part of this version.</li>
+    </ul>
     <div style={{ fontSize: 15, fontWeight: 700 }}>Comfort</div>
     {[['Seated mode', true], ['Vignette', true], ['Reduced motion', false], ['Captions', true]].map(([label, on]) => (
       <label key={label} style={{ display: 'flex', alignItems: 'center', gap: 12, minHeight: 44, fontSize: 16 }}>
