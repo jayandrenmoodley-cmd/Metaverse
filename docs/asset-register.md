@@ -25,7 +25,7 @@ Fields: ID, type, description, source, licence, attribution, alt text (2D and UI
 | ID | Description | Alt text | Source | Licence | Status |
 |---|---|---|---|---|---|
 | 2D-001 | Icon set, 42 icons, 24 by 24 grid, 2 px stroke | Icon name per icon | Built from CSIR 3DAR design system | Project-owned | Ready |
-| 2D-002 | CSIR logo (entry and onboarding only) | "CSIR logo" | CSIR | CSIR-issued, use per brand rules | Awaiting upload |
+| 2D-002 | CSIR logo (entry and onboarding only) | "CSIR logo" | CSIR | CSIR-issued, use per brand rules | In repo at web/local-assets/2d/csir-logo.png and on drive; licence confirmation pending |
 | 2D-003 | Breathing art (tree rings, per pattern) | Describes the pattern and its growth state | Project-owned | Project-owned | Planned |
 | 2D-004 | Emotion faces, five moods (calm, low, anxious, okay, good) | Mood name, read aloud | Project-owned | Project-owned | Planned |
 | 2D-005 | UI icon set (about 42 icons, outline, one weight in use) | Icon name per icon | Phosphor Icons (github.com/phosphor-icons/core), MIT, checked 2026-11-29 | MIT: keep the copyright notice (MIT © Phosphor Icons) | 42 icons copied to web/local-assets/2d/phosphor (regular weight, v2.1.1), licence copied alongside |
