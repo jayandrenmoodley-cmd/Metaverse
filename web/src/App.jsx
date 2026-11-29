@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { scriptedReply } from './scripted.js';
 import { Routes, Route, Link, useNavigate } from 'react-router-dom';
 
 // Screen-by-screen shell from the mockups canvas. Each action is one input (T1).
@@ -122,6 +123,29 @@ function CheckIn({ name, next }) {
   );
 }
 
+function Chat() {
+  const [text, setText] = useState('');
+  const [log, setLog] = useState([]);
+  const send = () => {
+    if (!text.trim()) return;
+    setLog((l) => [...l, { who: 'You', text }, { who: 'Sol (Scripted)', text: scriptedReply(text) }]);
+    setText('');
+  };
+  return (
+    <Screen title="Chat with Sol" footer={<>
+      <button className="btn" onClick={send}>Send</button>
+      <Link className="btn-quiet" to="/">Pause or exit</Link>
+    </>}>
+      <p><strong>Scripted, not live AI.</strong> Replies come from the saved script.</p>
+      {log.map((m, i) => <p key={i}><strong>{m.who}:</strong> {m.text}</p>)}
+      <label>
+        Your message
+        <input value={text} onChange={(e) => setText(e.target.value)} style={{ display: 'block', width: '100%', minHeight: 44, fontSize: 16 }} />
+      </label>
+    </Screen>
+  );
+}
+
 export default function App() {
   return (
     <Routes>
@@ -132,6 +156,7 @@ export default function App() {
       <Route path="/practitioner" element={<Practitioner />} />
       <Route path="/session" element={<Session />} />
       <Route path="/breathing" element={<Breathing />} />
+      <Route path="/chat" element={<Chat />} />
       <Route path="/checkin/phq9" element={<CheckIn name="PHQ-9" next="/checkin/gad7" />} />
       <Route path="/checkin/gad7" element={<CheckIn name="GAD-7" next="/session" />} />
     </Routes>
