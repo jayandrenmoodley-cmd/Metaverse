@@ -135,6 +135,24 @@ function EnterVr() {
   </>;
 }
 
+// Discomfort rating, 0 (none) to 3 (strong). Offered during a session, and can be skipped.
+function Discomfort() {
+  const [done, setDone] = useState(false);
+  return <Screen title="How is your body feeling?"
+    footer={<>
+      <Link className="btn-quiet" to="/session">Back to session</Link>
+      <Link className="btn-quiet" to="/">Pause or exit</Link>
+    </>}>
+    <p>0 means no discomfort. 3 means strong discomfort.</p>
+    <div style={{ display: 'flex', gap: 12 }}>
+      {['0', '1', '2', '3'].map((n) => (
+        <button key={n} className="btn" style={{ flex: 1 }} onClick={() => { setDone(true); }}>{n}</button>
+      ))}
+    </div>
+    {done && <p role="status">Thank you. You can stop at any time.</p>}
+  </Screen>;
+}
+
 function Session() {
   const nav = useNavigate();
   return <Screen title="Set up your session"
@@ -142,6 +160,7 @@ function Session() {
       <button className="btn" onClick={() => nav('/breathing')}>Begin with breathing</button>
       <EnterVr />
       <Link className="btn-quiet" to="/checkin/phq9">Optional check-in (PHQ-9 and GAD-7)</Link>
+      <Link className="btn-quiet" to="/discomfort">Rate discomfort</Link>
       <Link className="btn-quiet" to="/">Pause or exit</Link>
     </>}>
     <p>Defaults are set. Change what you like.</p>
@@ -214,6 +233,7 @@ export default function App() {
       <Route path="/chat" element={<Chat />} />
       <Route path="/checkin/phq9" element={<CheckIn name="PHQ-9" next="/checkin/gad7" />} />
       <Route path="/checkin/gad7" element={<CheckIn name="GAD-7" next="/session" />} />
+      <Route path="/discomfort" element={<Discomfort />} />
     </Routes>
   );
 }
