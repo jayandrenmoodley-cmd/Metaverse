@@ -1,7 +1,18 @@
-// Test runner config. Tests are written before the app exists (TDD: red first).
-const { defineConfig } = require('@playwright/test');
-module.exports = defineConfig({
+// Test runner config. Starts the Vite dev server unless APP_URL is set.
+import { defineConfig } from '@playwright/test';
+const baseURL = process.env.APP_URL || 'http://localhost:5173';
+export default defineConfig({
   testDir: '.',
-  use: { launchOptions: { executablePath: process.env.PW_CHROMIUM || undefined }, baseURL: process.env.APP_URL || 'http://localhost:5173' },
+  use: {
+    baseURL,
+    launchOptions: { executablePath: process.env.PW_CHROMIUM || undefined },
+  },
+  webServer: process.env.APP_URL ? undefined : {
+    command: 'npm run dev',
+    cwd: '..',
+    url: baseURL,
+    reuseExistingServer: true,
+    timeout: 60000,
+  },
   projects: [{ name: 'mobile', use: { viewport: { width: 390, height: 844 } } }],
 });
