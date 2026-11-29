@@ -1,20 +1,33 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { scriptedReply, loadScripts } from './scripted.js';
 import { Routes, Route, Link, useNavigate } from 'react-router-dom';
 
 // Screen-by-screen shell from the mockups canvas. Each action is one input (T1).
 function Screen({ title, children, footer }) {
   return (
     <div className="screen">
-      <div className="header"><h1>{title}</h1></div>
+      <div className="header">{typeof title === 'string' ? <h1>{title}</h1> : <h1 style={{ margin: 0, fontSize: 22 }}>{title}</h1>}</div>
       <div className="body">{children}</div>
       <div className="footer">{footer}</div>
     </div>
   );
 }
 
+// CSIR logo: entry and onboarding only. Shows the uploaded file if present, otherwise a placeholder.
+function LogoSlot() {
+  const [has, setHas] = useState(null);
+  useEffect(() => {
+    fetch('/api/assets/manifest').then((r) => r.json())
+      .then((m) => setHas((m['2d'] || []).includes('csir-logo.png')))
+      .catch(() => setHas(false));
+  }, []);
+  if (has) return <img data-testid="logo-slot" src="/api/assets/file/2d/csir-logo.png" alt="CSIR logo" style={{ height: 48 }} />;
+  return <div data-testid="logo-slot" style={{ height: 48, width: 160, border: '1px dashed #6E8296', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13 }}>CSIR logo (pending)</div>;
+}
+
 function Entry() {
   return (
-    <Screen title="Metaverse Wellness" footer={<>
+    <Screen title={<><LogoSlot /> Metaverse Wellness</>} footer={<>
       <Link className="btn" to="/consent" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none' }}>Begin</Link>
       <Link className="btn-quiet" to="/login" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none' }}>I already have an account</Link>
     </>}>
@@ -37,6 +50,12 @@ function Consent() {
       <Link className="btn-quiet" to="/">Pause or exit</Link>
     </>}>
     <p>Consent (placeholder). The REC Query 92 text replaces this.</p>
+    <div style={{ fontSize: 15, fontWeight: 700 }}>Comfort</div>
+    {[['Seated mode', true], ['Vignette', true], ['Reduced motion', false], ['Captions', true]].map(([label, on]) => (
+      <label key={label} style={{ display: 'flex', alignItems: 'center', gap: 12, minHeight: 44, fontSize: 16 }}>
+        <input type="checkbox" defaultChecked={on} style={{ width: 22, height: 22 }} /> {label}
+      </label>
+    ))}
   </Screen>;
 }
 
@@ -51,15 +70,61 @@ function Avatar() {
   </Screen>;
 }
 
+function useOnline() {
+  const [online, setOnline] = useState(navigator.onLine);
+  useEffect(() => {
+    const up = () => setOnline(true);
+    const down = () => setOnline(false);
+    window.addEventListener('online', up);
+    window.addEventListener('offline', down);
+    return () => { window.removeEventListener('online', up); window.removeEventListener('offline', down); };
+  }, []);
+  return online;
+}
+
 function Practitioner() {
   const nav = useNavigate();
+  const online = useOnline();
   return <Screen title="Choose a practitioner"
     footer={<>
       <button className="btn" onClick={() => nav('/session')}>Confirm and continue</button>
       <Link className="btn-quiet" to="/">Pause or exit</Link>
     </>}>
     <p>Every practitioner is an AI, not a clinician.</p>
+    {!online && <p><strong>Scripted, not live AI.</strong> You are offline, so replies come from the saved script.</p>}
   </Screen>;
+}
+
+// VR entry. Only shown when the browser supports immersive VR (WebXR).
+// Comfort defaults (seated mode, vignette) are set on the body when VR starts.
+function useVrSupport() {
+  const [supported, setSupported] = useState(false);
+  useEffect(() => {
+    if (!navigator.xr) return;
+    navigator.xr.isSessionSupported('immersive-vr').then(setSupported).catch(() => setSupported(false));
+  }, []);
+  return supported;
+}
+
+function EnterVr() {
+  const supported = useVrSupport();
+  const nav = useNavigate();
+  const [inVr, setInVr] = useState(false);
+  if (!supported) return null;
+  const start = async () => {
+    await navigator.xr.requestSession('immersive-vr');
+    document.body.dataset.vr = 'true';
+    document.body.dataset.seated = 'on';
+    document.body.dataset.vignette = 'on';
+    setInVr(true);
+  };
+  return <>
+    <button className="btn" onClick={start}>Enter VR</button>
+    {inVr && <>
+      <div data-testid="vignette" className="vignette" aria-hidden="true" />
+      <button data-testid="vr-pause" className="vr-pause" onClick={() => nav('/')}>Pause or exit</button>
+    </>}
+  </>;
 }
 
 function Session() {
@@ -67,6 +132,8 @@ function Session() {
   return <Screen title="Set up your session"
     footer={<>
       <button className="btn" onClick={() => nav('/breathing')}>Begin with breathing</button>
+      <EnterVr />
+      <Link className="btn-quiet" to="/checkin/phq9">Optional check-in (PHQ-9 and GAD-7)</Link>
       <Link className="btn-quiet" to="/">Pause or exit</Link>
     </>}>
     <p>Defaults are set. Change what you like.</p>
@@ -79,6 +146,53 @@ function Breathing() {
   </Screen>;
 }
 
+
+// Optional check-in. Not a diagnosis. Item wording is a placeholder until verified from the licensed source.
+function CheckIn({ name, next }) {
+  return (
+    <div className="screen">
+      <div className="crisis">If you are thinking about harming yourself, call the crisis line now.</div>
+      <div className="header"><h1>Optional check-in: {name}</h1></div>
+      <div className="body">
+        <p>[Item wording: insert verified {name} text from the licensed source]</p>
+        {['Not at all', 'Several days', 'More than half the days', 'Nearly every day'].map((o) => (
+          <Link key={o} className="btn-quiet" to={next} style={{ border: '1px solid #6E8296', borderRadius: 12, background: '#FFFFFF', minHeight: 52, display: 'flex', alignItems: 'center', padding: '0 14px', textDecoration: 'none' }}>{o}</Link>
+        ))}
+      </div>
+      <div className="footer">
+        <Link className="btn" to={next} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none' }}>Next</Link>
+        <Link className="btn-quiet" to="/session">Skip check-in</Link>
+        <Link className="btn-quiet" to="/" style={{ color: '#B42318', fontWeight: 700 }}>Talk to a person now (human support)</Link>
+      </div>
+    </div>
+  );
+}
+
+function Chat() {
+  const [text, setText] = useState('');
+  const [log, setLog] = useState([]);
+  const [scripts, setScripts] = useState([]);
+  useEffect(() => { loadScripts().then(setScripts); }, []);
+  const send = () => {
+    if (!text.trim()) return;
+    setLog((l) => [...l, { who: 'You', text }, { who: 'Sol (Scripted)', text: scriptedReply(text, scripts) }]);
+    setText('');
+  };
+  return (
+    <Screen title="Chat with Sol" footer={<>
+      <button className="btn" onClick={send}>Send</button>
+      <Link className="btn-quiet" to="/">Pause or exit</Link>
+    </>}>
+      <p><strong>Scripted, not live AI.</strong> Replies come from the saved script.</p>
+      {log.map((m, i) => <p key={i}><strong>{m.who}:</strong> {m.text}</p>)}
+      <label>
+        Your message
+        <input value={text} onChange={(e) => setText(e.target.value)} style={{ display: 'block', width: '100%', minHeight: 44, fontSize: 16 }} />
+      </label>
+    </Screen>
+  );
+}
+
 export default function App() {
   return (
     <Routes>
@@ -89,6 +203,9 @@ export default function App() {
       <Route path="/practitioner" element={<Practitioner />} />
       <Route path="/session" element={<Session />} />
       <Route path="/breathing" element={<Breathing />} />
+      <Route path="/chat" element={<Chat />} />
+      <Route path="/checkin/phq9" element={<CheckIn name="PHQ-9" next="/checkin/gad7" />} />
+      <Route path="/checkin/gad7" element={<CheckIn name="GAD-7" next="/session" />} />
     </Routes>
   );
 }
