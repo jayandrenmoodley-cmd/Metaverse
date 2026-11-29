@@ -12,14 +12,14 @@ Stack: web client (React, Three.js) for mobile web and desktop; WebXR for VR; Su
 | E | Choosing a practitioner | Practitioner list, detail, confirm | `web/src/features/practitioner/` |
 | G | Platform adaptations | Input mapping per platform (touch, mouse and keyboard, controller and gaze) | `web/src/input/`, `web/src/xr/` |
 | H | Offline and low-network | Offline cache, scripted mode, low-data mode, sync, local data API | `web/src/offline/`, `shared/sync/`, `web/vite.config.js` |
-| I | Test plan | Input-count and safety tests T1 to T4 | `web/tests/`, `web/tests/` |
+| I | Test plan | Input-count, safety, offline, comfort, scripted chat and local data tests T1 to T6 | `web/tests/` |
 | J | Responsive UI | Breakpoints, layout components | `web/src/ui/layout/` |
 | K | CSIR visual theme | Design tokens | `web/src/theme/tokens.ts` |
 | L | Git versioning | Branch, commit, release process | `docs/versioning.md` |
 | M | System architecture | Client and data-layer boundaries | `docs/architecture.md` |
 | N | Asset inventory | Asset loading and register | `web/public/assets/`, `docs/asset-register.md` |
-| O | Emotion graphics | Mood selector, environment and avatar mood response | `web/src/features/mood/`, `web/src/features/mood/` |
-| P | Character design | Avatar rigs and presets | `web/src/avatars/`, `web/src/avatars/` |
+| O | Emotion graphics | Mood selector, environment and avatar mood response | `web/src/features/mood/` |
+| P | Character design | Avatar rigs and presets | `web/src/avatars/` |
 | Q | Breathwork and tree | Exercise selection, tree growth, offline ring storage | `web/src/features/breathing/tree/` |
 | R | Points and private garden | Points, garden, invite link | `shared/points/`, `web/src/features/garden/` |
 
