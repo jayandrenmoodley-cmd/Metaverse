@@ -118,6 +118,13 @@ function EnterVr() {
   const supported = useVrSupport();
   const nav = useNavigate();
   const [inVr, setInVr] = useState(false);
+  const [checkDue, setCheckDue] = useState(false);
+  const [checked, setChecked] = useState(false);
+  useEffect(() => {
+    if (!inVr) return undefined;
+    const t = setTimeout(() => setCheckDue(true), 5 * 60 * 1000);
+    return () => clearTimeout(t);
+  }, [inVr]);
   if (!supported) return null;
   const start = async () => {
     await navigator.xr.requestSession('immersive-vr');
@@ -131,6 +138,15 @@ function EnterVr() {
     {inVr && <>
       <div data-testid="vignette" className="vignette" aria-hidden="true" />
       <button data-testid="vr-pause" className="vr-pause" onClick={() => nav('/')}>Pause or exit</button>
+      {checkDue && !checked && <div className="vr-check" role="dialog" aria-label="Quick check">
+        <p>Quick check: how is your body feeling?</p>
+        <div style={{ display: 'flex', gap: 8 }}>
+          {['0', '1', '2', '3'].map((n) => (
+            <button key={n} className="btn" style={{ flex: 1 }} onClick={() => setChecked(true)}>{n}</button>
+          ))}
+        </div>
+      </div>}
+      {checked && <p className="vr-check" role="status">Thank you. You can stop at any time.</p>}
     </>}
   </>;
 }
