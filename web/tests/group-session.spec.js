@@ -51,3 +51,29 @@ test('T2 group voice: a crisis line is reachable while voice is on', async ({ pa
   await page.goto('/group');
   await expect(page.getByRole('link', { name: 'Talk to a person now (human support)' })).toBeVisible();
 });
+
+// Host role (decided): the host can end the session, mute or remove a member, and close the group.
+// Host controls are shown on the group screen. Members cannot see check-in scores (see above).
+test('T1 host: the host can end the session for everyone', async ({ page }) => {
+  await page.goto('/group');
+  await page.getByRole('button', { name: 'End session for everyone' }).click();
+  await expect(page.getByRole('status')).toContainText('The session has ended for everyone');
+});
+
+test('T1 host: the host can mute a member', async ({ page }) => {
+  await page.goto('/group');
+  await page.getByRole('button', { name: 'Mute Member B' }).click();
+  await expect(page.getByText('Member B (muted by host)')).toBeVisible();
+});
+
+test('T1 host: the host can remove a member', async ({ page }) => {
+  await page.goto('/group');
+  await page.getByRole('button', { name: 'Remove Member B' }).click();
+  await expect(page.getByText('Member B')).toHaveCount(0);
+});
+
+test('T1 host: the host can close the group', async ({ page }) => {
+  await page.goto('/group');
+  await page.getByRole('button', { name: 'Close group' }).click();
+  await expect(page.getByRole('heading', { name: 'Set up your session' })).toBeVisible();
+});

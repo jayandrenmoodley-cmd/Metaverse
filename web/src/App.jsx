@@ -171,12 +171,20 @@ function Discomfort() {
 
 // Group session (mock). Members are anonymous by default and check-in scores are never shown to the group.
 // Voice is live and is not recorded. Mute, report and leave are always in reach, one input each.
+// The host (you, in this mock) can end the session, mute or remove a member, and close the group.
 // Live sync and presence are not built yet; this screen only checks the layout and safety paths.
 function Group() {
   const nav = useNavigate();
   const [muted, setMuted] = useState(false);
   const [reported, setReported] = useState(false);
   const [showName, setShowName] = useState(false);
+  const [ended, setEnded] = useState(false);
+  const [members, setMembers] = useState([
+    { name: 'Member A', muted: false, removable: false },
+    { name: 'Member B', muted: false, removable: true },
+  ]);
+  const toggleMute = (name) => setMembers((ms) => ms.map((m) => (m.name === name ? { ...m, muted: !m.muted } : m)));
+  const removeMember = (name) => setMembers((ms) => ms.filter((m) => m.name !== name));
   return <Screen title="Group session"
     footer={<>
       <button className="btn" onClick={() => nav('/session')}>Leave group session</button>
@@ -191,10 +199,21 @@ function Group() {
       <input type="checkbox" checked={showName} onChange={(e) => setShowName(e.target.checked)} style={{ width: 22, height: 22 }} />
       Show my profile name to the group
     </label>
+    <div style={{ fontSize: 15, fontWeight: 700 }}>Host controls</div>
+    <button className="btn-quiet" onClick={() => setEnded(true)}>End session for everyone</button>
+    <button className="btn-quiet" onClick={() => nav('/session')}>Close group</button>
     <ul style={{ paddingLeft: 20, margin: 0, fontSize: 15, lineHeight: 1.8 }}>
-      <li>Member A</li>
-      <li>Member B</li>
+      {members.map((m) => (
+        <li key={m.name} style={{ listStyle: 'none', marginLeft: -20 }}>
+          {m.name}{m.muted ? ' (muted by host)' : ''}
+          {m.removable && <>
+            {' '}<button className="btn-quiet" onClick={() => toggleMute(m.name)}>{m.muted ? `Unmute ${m.name}` : `Mute ${m.name}`}</button>
+            {' '}<button className="btn-quiet" onClick={() => removeMember(m.name)}>Remove {m.name}</button>
+          </>}
+        </li>
+      ))}
     </ul>
+    {ended && <p role="status">The session has ended for everyone.</p>}
     {reported && <p role="status">Report sent. A person will review it. You can leave the group at any time.</p>}
     <p style={{ fontSize: 13, color: '#4D5E6E' }}>Group sync is not connected in this version.</p>
     <Link className="btn-quiet" to="/" style={{ color: '#B42318', fontWeight: 700 }}>Talk to a person now (human support)</Link>

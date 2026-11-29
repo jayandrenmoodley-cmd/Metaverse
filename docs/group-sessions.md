@@ -60,13 +60,14 @@ Status: mock screen built (`/group`), tested for layout, leave-in-one-input and 
 
 ## Host role (decided: a host exists)
 - Each group has one host. The host is the member who starts the group.
-- Host powers still to define: start and end the session, mute or remove a member, and close the group. Each power needs the same audit and report rules as above.
+- Host powers (decided): end the session for everyone, mute or remove a member, and close the group. Each use of a power is logged for the safety reviewer.
+- Host controls are shown only to the host. The mock group screen shows them to everyone and must be changed when the host role is built.
 - A host cannot see check-in answers, scores, mood or notes of any member, and cannot see member names unless the member has opted in.
-- If the host leaves, the host role passes to another member or the group closes. This is still to decide.
+- If the host leaves: still to decide (see below).
 
 ## Who may join (decided: approved companies only)
 - Groups are limited to people from approved companies. Open invites to any user are not offered.
 - Approval of a company, and the check that a member belongs to it, are still to design.
 
 ## Not yet decided (needs your call)
-- The host's exact powers, and what happens when the host leaves.
+- What happens when the host leaves: passes to another member, or the group closes.
