@@ -108,15 +108,23 @@ function useVrSupport() {
 
 function EnterVr() {
   const supported = useVrSupport();
+  const nav = useNavigate();
+  const [inVr, setInVr] = useState(false);
   if (!supported) return null;
   const start = async () => {
-    const session = await navigator.xr.requestSession('immersive-vr');
+    await navigator.xr.requestSession('immersive-vr');
     document.body.dataset.vr = 'true';
     document.body.dataset.seated = 'on';
     document.body.dataset.vignette = 'on';
-    return session;
+    setInVr(true);
   };
-  return <button className="btn" onClick={start}>Enter VR</button>;
+  return <>
+    <button className="btn" onClick={start}>Enter VR</button>
+    {inVr && <>
+      <div data-testid="vignette" className="vignette" aria-hidden="true" />
+      <button data-testid="vr-pause" className="vr-pause" onClick={() => nav('/')}>Pause or exit</button>
+    </>}
+  </>;
 }
 
 function Session() {

@@ -7,3 +7,5 @@ body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #F5F8FA
 .btn { min-height: 56px; border: 0; border-radius: 8px; background: #032C50; color: #FFFFFF; font-size: 17px; font-weight: 700; cursor: pointer; }
 .btn-quiet { min-height: 44px; border: 0; background: transparent; color: #032C50; font-size: 15px; cursor: pointer; }
 .crisis { background: #B42318; color: #FFFFFF; padding: 14px 20px; font-size: 14px; font-weight: 700; }
+.vignette { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.6) 100%); z-index: 900; }
+.vr-pause { position: fixed; top: 16px; right: 16px; z-index: 1000; min-height: 44px; padding: 0 16px; border: 0; border-radius: 8px; background: #032C50; color: #FFFFFF; font-size: 15px; font-weight: 700; cursor: pointer; }
