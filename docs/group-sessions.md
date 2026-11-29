@@ -6,7 +6,7 @@ Status: mock screen built (`/group`), tested for layout, leave-in-one-input and 
 - Anonymous labels only by default (Member A, Member B). No names, photos or locations.
 - A member may opt in to show their profile name. It is off by default and can be turned off at any time.
 - Nobody sees another member's check-in answers, scores, mood or notes. Check-ins stay private to the person who gave them.
-- Group size is capped (proposed: 6). Larger groups need a separate design.
+- Group size is capped at 6 members. A full group refuses new joins with a plain message. Larger groups need a separate design.
 
 ## Voice (decided)
 - Group sessions use voice. Text chat is not part of the first version.
@@ -34,7 +34,7 @@ Status: mock screen built (`/group`), tested for layout, leave-in-one-input and 
 ## Seen in the same place on different devices
 - Two devices with one account: only one may be in a group session at a time. The second device shows "You are already in this session on another device" and must leave before joining.
 - Two people in one physical room on separate accounts: they can each join a group, but the app does not detect proximity. No location, Bluetooth, Wi-Fi or nearby-device matching. Nearby people are never matched automatically.
-- Joining is by invite code shared by a person, or by a group the person chooses. The code expires after a short time.
+- Joining is by invite code shared by a member. The code expires after a short time. The join screen (`/group/join`) refuses an invalid or expired code with a plain message. Mock code: DEMO01.
 - If two people in one room join the same group, the app shows them as two members. That is expected; the app does not try to identify anyone.
 
 ## Privacy and POPIA
@@ -54,10 +54,20 @@ Status: mock screen built (`/group`), tested for layout, leave-in-one-input and 
 | Stale membership after a crash | Membership expires after a timeout with no heartbeat. |
 | Duplicate joins from one account | One active group session per account, enforced on the server. |
 | Clock drift between devices | Breathing phases are timed on each device from the server's start time, not each device's clock. |
-| Large or abusive groups | Size cap and rate limits on joins. |
+| Large or abusive groups | Size cap of 6 and rate limits on joins. |
 | Offline during a session | Local breathing continues. Group state is re-read on reconnect. |
 | Real-time test coverage | Playwright tests use mocked state until sync exists; real multi-device tests are added with sync. |
 
+## Host role (decided: a host exists)
+- Each group has one host. The host is the member who starts the group.
+- Host powers (decided): end the session for everyone, mute or remove a member, and close the group. Each use of a power is logged for the safety reviewer.
+- Host controls are shown only to the host. The mock screen decides the role from `?role=member`; live roles come with sync.
+- A host cannot see check-in answers, scores, mood or notes of any member, and cannot see member names unless the member has opted in.
+- If the host leaves, the host role passes to another member (decided).
+
+## Who may join (decided: approved companies only)
+- Groups are limited to people from approved companies. Open invites to any user are not offered.
+- Approval of a company, and the check that a member belongs to it, are still to design.
+
 ## Not yet decided (needs your call)
-- Whether groups are open (any invite) or only for approved companies.
-- Whether a host role exists, and what a host can do.
+- None for the host role.
