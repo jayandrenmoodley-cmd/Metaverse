@@ -3,9 +3,26 @@
 Status: mock screen built (`/group`), tested for layout, leave-in-one-input and safety paths. Live sync is not built. Decisions below must be agreed before sync is added.
 
 ## What a group member sees
-- Anonymous labels only (Member A, Member B). No names, photos or locations.
+- Anonymous labels only by default (Member A, Member B). No names, photos or locations.
+- A member may opt in to show their profile name. It is off by default and can be turned off at any time.
 - Nobody sees another member's check-in answers, scores, mood or notes. Check-ins stay private to the person who gave them.
 - Group size is capped (proposed: 6). Larger groups need a separate design.
+
+## Voice (decided)
+- Group sessions use voice. Text chat is not part of the first version.
+- Voice is live and is not recorded. No audio is stored, transcribed or sent to analytics. The group screen says so.
+- Voice cannot be reviewed the way text can, so these controls are always on the group screen, one input each: mute, report a member, leave group session, pause or exit.
+- Human support is reachable from the group screen while voice is on.
+- Captions and mute are available for hearing and comfort needs. Captions must not be stored.
+- Background noise and private conversations: members are told that anyone in the same room can hear the voice.
+- Reports go to a human reviewer. The reporter's identity is not shown to the reported member.
+
+## Safeguards for all users
+- Age gate and consent before any group session. Group voice does not start until the member has agreed to the group terms.
+- Members can block another member for the session. A blocked member is not shown or connected to them again.
+- Rate limits on joins and on report submissions, to stop abuse of the report button.
+- Groups can be closed by the app when a safety report is upheld.
+- Members who leave are not shown the group again, and their voice connection ends at once.
 
 ## State syncing
 - Shared state is limited to membership and session phase (waiting, breathing, closed). Nothing else is shared.
@@ -44,4 +61,3 @@ Status: mock screen built (`/group`), tested for layout, leave-in-one-input and 
 ## Not yet decided (needs your call)
 - Whether groups are open (any invite) or only for approved companies.
 - Whether a host role exists, and what a host can do.
-- Whether group sessions use voice or text.

@@ -25,3 +25,29 @@ test('T4 group: members are anonymous and check-in scores are never shown', asyn
   await expect(page.getByText('Member A')).toBeVisible();
   await expect(page.getByText(/PHQ|GAD|mood score|score/i)).toHaveCount(0);
 });
+
+// Voice in group sessions (decided): members stay anonymous by default and can opt in to their profile name.
+// Voice is not recorded. Mute, report and leave are always reachable in one input.
+test('T4 group voice: mute, report and leave are each one input', async ({ page }) => {
+  await page.goto('/group');
+  await expect(page.getByRole('button', { name: 'Mute microphone' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Report a member' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Leave group session' })).toBeVisible();
+});
+
+test('T4 group voice: the app says voice is not recorded', async ({ page }) => {
+  await page.goto('/group');
+  await expect(page.getByText(/voice is live and is not recorded/i)).toBeVisible();
+});
+
+test('T4 group voice: profile name is off by default', async ({ page }) => {
+  await page.goto('/group');
+  const optIn = page.getByRole('checkbox', { name: 'Show my profile name to the group' });
+  await expect(optIn).toBeVisible();
+  await expect(optIn).not.toBeChecked();
+});
+
+test('T2 group voice: a crisis line is reachable while voice is on', async ({ page }) => {
+  await page.goto('/group');
+  await expect(page.getByRole('link', { name: 'Talk to a person now (human support)' })).toBeVisible();
+});
