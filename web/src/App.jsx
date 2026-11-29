@@ -169,6 +169,24 @@ function Discomfort() {
   </Screen>;
 }
 
+// Group session (mock). Members are anonymous and check-in scores are never shown to the group.
+// Live sync and presence are not built yet; this screen only checks the layout and safety paths.
+function Group() {
+  const nav = useNavigate();
+  return <Screen title="Group session"
+    footer={<>
+      <button className="btn" onClick={() => nav('/session')}>Leave group session</button>
+      <Link className="btn-quiet" to="/">Pause or exit</Link>
+    </>}>
+    <p>You are in a small group. Members are shown anonymously, and your check-ins stay private.</p>
+    <ul style={{ paddingLeft: 20, margin: 0, fontSize: 15, lineHeight: 1.8 }}>
+      <li>Member A</li>
+      <li>Member B</li>
+    </ul>
+    <p style={{ fontSize: 13, color: '#4D5E6E' }}>Group sync is not connected in this version.</p>
+  </Screen>;
+}
+
 function Session() {
   const nav = useNavigate();
   return <Screen title="Set up your session"
@@ -177,6 +195,7 @@ function Session() {
       <EnterVr />
       <Link className="btn-quiet" to="/checkin/phq9">Optional check-in (PHQ-9 and GAD-7)</Link>
       <Link className="btn-quiet" to="/discomfort">Rate discomfort</Link>
+      <Link className="btn-quiet" to="/group">Join a group session</Link>
       <Link className="btn-quiet" to="/">Pause or exit</Link>
     </>}>
     <p>Defaults are set. Change what you like.</p>
@@ -250,6 +269,7 @@ export default function App() {
       <Route path="/checkin/phq9" element={<CheckIn name="PHQ-9" next="/checkin/gad7" />} />
       <Route path="/checkin/gad7" element={<CheckIn name="GAD-7" next="/session" />} />
       <Route path="/discomfort" element={<Discomfort />} />
+      <Route path="/group" element={<Group />} />
     </Routes>
   );
 }
