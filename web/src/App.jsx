@@ -6,16 +6,28 @@ import { Routes, Route, Link, useNavigate } from 'react-router-dom';
 function Screen({ title, children, footer }) {
   return (
     <div className="screen">
-      <div className="header"><h1>{title}</h1></div>
+      <div className="header">{typeof title === 'string' ? <h1>{title}</h1> : <h1 style={{ margin: 0, fontSize: 22 }}>{title}</h1>}</div>
       <div className="body">{children}</div>
       <div className="footer">{footer}</div>
     </div>
   );
 }
 
+// CSIR logo: entry and onboarding only. Shows the uploaded file if present, otherwise a placeholder.
+function LogoSlot() {
+  const [has, setHas] = useState(null);
+  useEffect(() => {
+    fetch('/api/assets/manifest').then((r) => r.json())
+      .then((m) => setHas((m['2d'] || []).includes('csir-logo.png')))
+      .catch(() => setHas(false));
+  }, []);
+  if (has) return <img data-testid="logo-slot" src="/api/assets/file/2d/csir-logo.png" alt="CSIR logo" style={{ height: 48 }} />;
+  return <div data-testid="logo-slot" style={{ height: 48, width: 160, border: '1px dashed #6E8296', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13 }}>CSIR logo (pending)</div>;
+}
+
 function Entry() {
   return (
-    <Screen title="Metaverse Wellness" footer={<>
+    <Screen title={<><LogoSlot /> Metaverse Wellness</>} footer={<>
       <Link className="btn" to="/consent" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none' }}>Begin</Link>
       <Link className="btn-quiet" to="/login" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none' }}>I already have an account</Link>
     </>}>
