@@ -85,3 +85,19 @@ test('T1 host: a member does not see host controls', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Close group' })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Mute Member B' })).toHaveCount(0);
 });
+
+// Joining by invite code (decided): a person joins with a code shared by a member. Codes expire.
+// Mock: the code "DEMO01" is valid. Any other code is refused with a plain message.
+test('T1 join: a valid invite code opens the group', async ({ page }) => {
+  await page.goto('/group/join');
+  await page.getByLabel('Invite code').fill('DEMO01');
+  await page.getByRole('button', { name: 'Join group' }).click();
+  await expect(page.getByRole('heading', { name: 'Group session' })).toBeVisible();
+});
+
+test('T1 join: an invalid or expired code is refused', async ({ page }) => {
+  await page.goto('/group/join');
+  await page.getByLabel('Invite code').fill('WRONG1');
+  await page.getByRole('button', { name: 'Join group' }).click();
+  await expect(page.getByRole('status')).toContainText('That code is not valid or has expired');
+});

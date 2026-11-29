@@ -34,7 +34,7 @@ Status: mock screen built (`/group`), tested for layout, leave-in-one-input and 
 ## Seen in the same place on different devices
 - Two devices with one account: only one may be in a group session at a time. The second device shows "You are already in this session on another device" and must leave before joining.
 - Two people in one physical room on separate accounts: they can each join a group, but the app does not detect proximity. No location, Bluetooth, Wi-Fi or nearby-device matching. Nearby people are never matched automatically.
-- Joining is by invite code shared by a person, or by a group the person chooses. The code expires after a short time.
+- Joining is by invite code shared by a member. The code expires after a short time. The join screen (`/group/join`) refuses an invalid or expired code with a plain message. Mock code: DEMO01.
 - If two people in one room join the same group, the app shows them as two members. That is expected; the app does not try to identify anyone.
 
 ## Privacy and POPIA

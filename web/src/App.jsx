@@ -224,6 +224,29 @@ function Group() {
   </Screen>;
 }
 
+// Join a group by invite code (mock). Codes are shared by a member and expire. "DEMO01" is valid here.
+function JoinGroup() {
+  const nav = useNavigate();
+  const [code, setCode] = useState('');
+  const [error, setError] = useState('');
+  const submit = () => {
+    if (code.trim().toUpperCase() === 'DEMO01') { nav('/group'); return; }
+    setError('That code is not valid or has expired. Ask the member who invited you for a new code.');
+  };
+  return <Screen title="Join a group"
+    footer={<>
+      <button className="btn" onClick={submit}>Join group</button>
+      <Link className="btn-quiet" to="/session">Back to session</Link>
+      <Link className="btn-quiet" to="/">Pause or exit</Link>
+    </>}>
+    <label style={{ display: 'block', fontSize: 16 }}>
+      Invite code
+      <input value={code} onChange={(e) => setCode(e.target.value)} style={{ display: 'block', width: '100%', minHeight: 44, fontSize: 16 }} />
+    </label>
+    {error && <p role="status">{error}</p>}
+  </Screen>;
+}
+
 function Session() {
   const nav = useNavigate();
   return <Screen title="Set up your session"
@@ -307,6 +330,7 @@ export default function App() {
       <Route path="/checkin/gad7" element={<CheckIn name="GAD-7" next="/session" />} />
       <Route path="/discomfort" element={<Discomfort />} />
       <Route path="/group" element={<Group />} />
+      <Route path="/group/join" element={<JoinGroup />} />
     </Routes>
   );
 }
